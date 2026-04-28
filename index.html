@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laurore Jean Clarens — Vibe Coder & CS Student</title>
+  <meta name="description" content="Portfolio de Laurore Jean Clarens — Étudiant en Science Informatique, Vibe Coder, CEO CVISUAL. Haïti.">
+  <meta property="og:title" content="Laurore Jean Clarens — Portfolio">
+  <meta property="og:description" content="Vibe Coder & CS Student | CEO CVISUAL | Haïti">
+  <meta property="og:image" content="./assets/og-image.jpg">
+  <meta name="theme-color" content="#7C3AED">
+
+  <!-- FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- LUCIDE ICONS -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/cursor.css">
+  <link rel="stylesheet" href="css/loader.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/skills.css">
+  <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/experience.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- ============================================================ -->
+  <!-- LOADER D'ENTRÉE                                              -->
+  <!-- ============================================================ -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">CL</div>
+      <div class="loader-bar">
+        <div class="loader-fill" id="loader-fill"></div>
+      </div>
+      <div class="loader-text" id="loader-text">Initialisation...</div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- CURSEUR MAGNÉTIQUE CUSTOM                                    -->
+  <!-- ============================================================ -->
+  <div id="cursor" class="cursor">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PARTICULES BACKGROUND                                        -->
+  <!-- ============================================================ -->
+  <canvas id="particles-canvas" class="particles-canvas"></canvas>
+
+  <!-- ============================================================ -->
+  <!-- NAVBAR                                                       -->
+  <!-- ============================================================ -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-logo">
+      <span class="logo-bracket">&lt;</span>
+      <span class="logo-name">Clarens</span>
+      <span class="logo-bracket">/&gt;</span>
+    </div>
+    <div class="navbar-links" id="navbar-links">
+      <a href="#hero"       class="nav-link" data-magnetic>Accueil</a>
+      <a href="#about"      class="nav-link" data-magnetic>À propos</a>
+      <a href="#skills"     class="nav-link" data-magnetic>Compétences</a>
+      <a href="#projects"   class="nav-link" data-magnetic>Projets</a>
+      <a href="#experience" class="nav-link" data-magnetic>Parcours</a>
+      <a href="#contact"    class="nav-link" data-magnetic>Contact</a>
+    </div>
+    <div class="navbar-right">
+      <a href="https://github.com/clarens-jean" target="_blank" class="nav-icon" data-magnetic aria-label="GitHub">
+        <i data-lucide="github"></i>
+      </a>
+      <a href="https://linkedin.com/in/clarens" target="_blank" class="nav-icon" data-magnetic aria-label="LinkedIn">
+        <i data-lucide="linkedin"></i>
+      </a>
+      <a href="admin/index.html" id="btn-admin" class="btn-admin" style="display:none" data-magnetic>
+        <i data-lucide="settings"></i>
+        <span>Admin</span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 1 — HERO 3D                                         -->
+  <!-- ============================================================ -->
+  <section id="hero" class="hero">
+    <canvas id="hero-canvas" class="hero-canvas"></canvas>
+
+    <div class="hero-content">
+      <div class="hero-left">
+
+        <div class="hero-badge" id="hero-badge">
+          <span class="badge-dot"></span>
+          <span>Disponible pour collaborations</span>
+        </div>
+
+        <h1 class="hero-name" id="hero-name">
+          <span class="name-line">Laurore Jean</span>
+          <span class="name-line name-accent">Clarens</span>
+        </h1>
+
+        <div class="hero-title-wrap">
+          <span class="hero-title-prefix">Je suis </span>
+          <span class="hero-typewriter" id="typewriter"></span>
+          <span class="cursor-blink">|</span>
+        </div>
+
+        <p class="hero-desc" id="hero-desc">
+          Étudiant en Science Informatique à l'Université Saint-François d'Assise.
+          CEO de <span class="text-accent">CVISUAL</span>. Je transforme des idées
+          en expériences digitales immersives grâce au vibe coding et à l'IA.
+        </p>
+
+        <div class="hero-ctas" id="hero-ctas">
+          <a href="#projects" class="btn-primary" data-magnetic>
+            <i data-lucide="folder-open"></i>
+            Voir mes projets
+            <div class="btn-shimmer"></div>
+          </a>
+          <a href="#contact" class="btn-outline" data-magnetic>
+            <i data-lucide="mail"></i>
+            Me contacter
+          </a>
+          <a href="./assets/cv-clarens.pdf" download class="btn-ghost" data-magnetic>
+            <i data-lucide="download"></i>
+            CV
+          </a>
+        </div>
+
+        <div class="hero-stats" id="hero-stats">
+          <div class="hero-stat">
+            <span class="stat-num" data-count="5">0</span>
+            <span class="stat-lbl">Projets</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="stat-num" data-count="3">0</span>
+            <span class="stat-lbl">Années coding</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="stat-num" data-count="10">0</span>
+            <span class="stat-lbl">Technologies</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="hero-right">
+        <div class="photo-3d-container" id="photo-3d-container">
+          <div class="orbit orbit-1"></div>
+          <div class="orbit orbit-2"></div>
+          <div class="orbit orbit-3"></div>
+          <div class="photo-glow"></div>
+          <div class="photo-frame" id="photo-frame">
+            <div class="photo-inner">
+              <img src="./assets/CLARENS BACK.png" alt="Laurore Jean Clarens"
+                   class="photo-img" id="photo-img"
+                   onerror="this.style.display='none'; document.getElementById('photo-fallback').style.display='flex'">
+              <div class="photo-fallback" id="photo-fallback" style="display:none">
+                <span class="fallback-initials">LC</span>
+              </div>
+            </div>
+            <div class="photo-scanner"></div>
+            <div class="corner corner-tl"></div>
+            <div class="corner corner-tr"></div>
+            <div class="corner corner-bl"></div>
+            <div class="corner corner-br"></div>
+          </div>
+          <div class="float-card float-card-1" id="fc1">
+            <i data-lucide="code-2" style="width:14px;height:14px"></i>
+            <span>Vibe Coder</span>
+          </div>
+          <div class="float-card float-card-2" id="fc2">
+            <i data-lucide="brain" style="width:14px;height:14px"></i>
+            <span>AI Builder</span>
+          </div>
+          <div class="float-card float-card-3" id="fc3">
+            <i data-lucide="rocket" style="width:14px;height:14px"></i>
+            <span>CEO CVISUAL</span>
+          </div>
+          <div class="float-card float-card-4" id="fc4">
+            <i data-lucide="map-pin" style="width:14px;height:14px"></i>
+            <span>Haïti 🇭🇹</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator" id="scroll-indicator">
+      <span class="scroll-text">Défiler pour découvrir</span>
+      <div class="scroll-line">
+        <div class="scroll-dot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 2 — ABOUT                                           -->
+  <!-- ============================================================ -->
+  <section id="about" class="about section">
+    <div class="section-container">
+
+      <div class="section-tag">
+        <i data-lucide="user" style="width:14px;height:14px"></i>
+        À propos
+      </div>
+
+      <div class="about-grid">
+        <div class="about-left">
+          <h2 class="section-title reveal-text">
+            Passionné de tech<br>depuis <span class="text-gradient">tout petit</span>
+          </h2>
+          <p class="about-text reveal-text">
+            Je m'appelle <strong>Laurore Jean Clarens</strong>, étudiant en Science
+            Informatique à l'Université Saint-François d'Assise en Haïti.
+          </p>
+          <p class="about-text reveal-text">
+            Je suis un <strong class="text-accent">Vibe Coder</strong> — j'utilise
+            Claude, ChatGPT, Cursor et Windsurf pour créer des applications complètes
+            à une vitesse impossible il y a 5 ans. Je ne me limite pas aux outils
+            traditionnels. Je les réinvente.
+          </p>
+          <p class="about-text reveal-text">
+            En tant que <strong>CEO de CVISUAL</strong>, je dirige une équipe de 5
+            développeurs qui construisent des solutions tech pour résoudre des
+            problèmes réels en Haïti — de la sécurité communautaire aux services
+            financiers digitaux.
+          </p>
+
+          <div class="about-traits">
+            <div class="trait reveal-up">
+              <i data-lucide="zap"></i>
+              <span>Vibe Coder</span>
+            </div>
+            <div class="trait reveal-up">
+              <i data-lucide="brain"></i>
+              <span>AI-First Builder</span>
+            </div>
+            <div class="trait reveal-up">
+              <i data-lucide="users"></i>
+              <span>Team Leader</span>
+            </div>
+            <div class="trait reveal-up">
+              <i data-lucide="heart"></i>
+              <span>Haïtien fier</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-right">
+          <div class="terminal-card reveal-right">
+            <div class="terminal-header">
+              <div class="terminal-dots">
+                <div class="t-dot red"></div>
+                <div class="t-dot yellow"></div>
+                <div class="t-dot green"></div>
+              </div>
+              <span class="terminal-title">clarens.json</span>
+            </div>
+            <div class="terminal-body" id="terminal-body"></div>
+          </div>
+
+          <div class="uni-card reveal-up">
+            <div class="uni-logo">
+              <i data-lucide="graduation-cap"></i>
+            </div>
+            <div class="uni-info">
+              <div class="uni-name">Université Saint-François d'Assise</div>
+              <div class="uni-degree">Science Informatique</div>
+              <div class="uni-location">
+                <i data-lucide="map-pin" style="width:12px;height:12px"></i>
+                Haïti
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 3 — SKILLS                                          -->
+  <!-- ============================================================ -->
+  <section id="skills" class="skills section">
+    <div class="section-container">
+      <div class="section-tag">
+        <i data-lucide="cpu" style="width:14px;height:14px"></i>
+        Compétences
+      </div>
+      <h2 class="section-title reveal-text">
+        Mon <span class="text-gradient">Arsenal</span> Technique
+      </h2>
+      <canvas id="skills-orbs-canvas" class="skills-orbs-canvas"></canvas>
+      <div class="skills-categories" id="skills-categories"></div>
+      <div class="tools-marquee">
+        <div class="marquee-track" id="tools-track"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 4 — PROJETS                                         -->
+  <!-- ============================================================ -->
+  <section id="projects" class="projects section">
+    <div class="section-container">
+      <div class="section-tag">
+        <i data-lucide="folder-open" style="width:14px;height:14px"></i>
+        Projets
+      </div>
+      <h2 class="section-title reveal-text">
+        Ce que j'ai <span class="text-gradient">construit</span>
+      </h2>
+      <div class="projects-filter" id="projects-filter">
+        <button class="pf-btn active" data-filter="all">Tout</button>
+        <button class="pf-btn" data-filter="web">Web</button>
+        <button class="pf-btn" data-filter="mobile">Mobile</button>
+        <button class="pf-btn" data-filter="ai">IA</button>
+        <button class="pf-btn" data-filter="startup">Startup</button>
+        <button class="pf-btn" data-filter="design">Design</button>
+        <button class="pf-btn" data-filter="photography">Photo</button>
+        <button class="pf-btn" data-filter="video">Vidéo</button>
+      </div>
+      <div class="projects-grid" id="projects-grid"></div>
+      <div class="project-featured" id="project-featured"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 5 — EXPERIENCE                                      -->
+  <!-- ============================================================ -->
+  <section id="experience" class="experience section">
+    <div class="section-container">
+      <div class="section-tag">
+        <i data-lucide="briefcase" style="width:14px;height:14px"></i>
+        Parcours
+      </div>
+      <h2 class="section-title reveal-text">
+        Mon <span class="text-gradient">Chemin</span>
+      </h2>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 6 — CONTACT                                         -->
+  <!-- ============================================================ -->
+  <section id="contact" class="contact section">
+    <div class="section-container">
+      <div class="section-tag">
+        <i data-lucide="mail" style="width:14px;height:14px"></i>
+        Contact
+      </div>
+      <h2 class="section-title reveal-text">
+        Travaillons <span class="text-gradient">ensemble</span>
+      </h2>
+      <p class="contact-sub reveal-text">
+        Une idée de projet? Une collaboration? N'hésitez pas.
+      </p>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item reveal-up">
+            <div class="ci-icon"><i data-lucide="mail"></i></div>
+            <div>
+              <div class="ci-label">Email</div>
+              <a href="mailto:laurorejeanclarens9@gmail.com" class="ci-value">laurorejeanclarens9@gmail.com</a>
+            </div>
+          </div>
+          <div class="contact-item reveal-up">
+            <div class="ci-icon"><i data-lucide="phone"></i></div>
+            <div>
+              <div class="ci-label">Téléphone personnel</div>
+              <a href="tel:+50931615567" class="ci-value">+509 3161 5567</a>
+            </div>
+          </div>
+          <div class="contact-item reveal-up">
+            <div class="ci-icon"><i data-lucide="phone-call"></i></div>
+            <div>
+              <div class="ci-label">CVISUAL (agence)</div>
+              <a href="tel:+50932986751" class="ci-value">+509 3298 6751</a>
+            </div>
+          </div>
+          <div class="contact-item reveal-up">
+            <div class="ci-icon"><i data-lucide="map-pin"></i></div>
+            <div>
+              <div class="ci-label">Localisation</div>
+              <span class="ci-value">Port-au-Prince, Haïti 🇭🇹</span>
+            </div>
+          </div>
+          <div class="contact-item reveal-up">
+            <div class="ci-icon"><i data-lucide="github"></i></div>
+            <div>
+              <div class="ci-label">GitHub</div>
+              <a href="https://github.com/clarens-jean" target="_blank" class="ci-value">github.com/clarens-jean</a>
+            </div>
+          </div>
+          <div class="contact-item reveal-up">
+            <div class="ci-icon"><i data-lucide="instagram"></i></div>
+            <div>
+              <div class="ci-label">Instagram</div>
+              <a href="https://www.instagram.com/mr_clarens.__" target="_blank" class="ci-value">@mr_clarens.__</a>
+            </div>
+          </div>
+          <div class="contact-item reveal-up">
+            <div class="ci-icon" style="padding:8px">
+              <svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px;color:var(--violet-light)">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.73a4.85 4.85 0 0 1-1.01-.04z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="ci-label">TikTok</div>
+              <a href="https://www.tiktok.com/@mr_clarens.__" target="_blank" class="ci-value">@mr_clarens.__</a>
+            </div>
+          </div>
+
+          <div class="deviati-card reveal-up">
+            <div class="deviati-logo">
+              <i data-lucide="cpu"></i>
+              CVISUAL
+            </div>
+            <div class="deviati-desc">
+              Équipe: Clarens (CEO) · Duval David (CTO) ·
+              Berlinda Henry (PM) · Emile Wichardley (UI/UX) ·
+              Daniel Henry Chevalier (Community)
+            </div>
+            <a href="mailto:deviati.ht@gmail.com" class="deviati-email">
+              <i data-lucide="send" style="width:14px;height:14px"></i>
+              deviati.ht@gmail.com
+            </a>
+            <a href="tel:+50932986751" class="deviati-email" style="margin-top:4px">
+              <i data-lucide="phone" style="width:14px;height:14px"></i>
+              +509 3298 6751
+            </a>
+          </div>
+        </div>
+
+        <form class="contact-form reveal-right" id="contact-form">
+          <div class="form-group">
+            <div class="form-input-wrap">
+              <i data-lucide="user" class="form-icon"></i>
+              <input type="text" id="c-nom" placeholder="Votre nom" required autocomplete="name">
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="form-input-wrap">
+              <i data-lucide="mail" class="form-icon"></i>
+              <input type="email" id="c-email" placeholder="votre@email.com" required autocomplete="email">
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="form-input-wrap">
+              <i data-lucide="tag" class="form-icon"></i>
+              <select id="c-sujet">
+                <option value="projet">Proposition de projet</option>
+                <option value="collaboration">Collaboration</option>
+                <option value="stage">Stage / Emploi</option>
+                <option value="autre">Autre</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="form-input-wrap form-textarea-wrap">
+              <i data-lucide="message-square" class="form-icon"></i>
+              <textarea id="c-message" placeholder="Votre message..." rows="5" required></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary btn-full" id="submit-btn">
+            <i data-lucide="send"></i>
+            <span>Envoyer le message</span>
+            <div class="btn-shimmer"></div>
+          </button>
+          <div class="form-status" id="form-status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- FOOTER                                                       -->
+  <!-- ============================================================ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="logo-bracket">&lt;</span>
+        <span>Clarens</span>
+        <span class="logo-bracket">/&gt;</span>
+      </div>
+      <div class="footer-text">
+        Fait avec <span class="heart">♥</span> en Haïti 🇭🇹 · Laurore Jean Clarens © 2025
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/clarens-jean" target="_blank" aria-label="GitHub">
+          <i data-lucide="github"></i>
+        </a>
+        <a href="https://linkedin.com/in/clarens" target="_blank" aria-label="LinkedIn">
+          <i data-lucide="linkedin"></i>
+        </a>
+        <a href="mailto:laurorejeanclarens9@gmail.com" aria-label="Email">
+          <i data-lucide="mail"></i>
+        </a>
+        <a href="https://www.instagram.com/mr_clarens.__" target="_blank" aria-label="Instagram">
+          <i data-lucide="instagram"></i>
+        </a>
+        <a href="https://www.tiktok.com/@mr_clarens.__" target="_blank" aria-label="TikTok" title="TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.73a4.85 4.85 0 0 1-1.01-.04z"/>
+          </svg>
+        </a>
+        <a href="admin/index.html" id="footer-admin-link" aria-label="Admin" title="Admin"
+           style="opacity:0.12; transition: opacity 0.3s;"
+           onmouseenter="this.style.opacity='0.6'"
+           onmouseleave="this.style.opacity='0.12'">
+          <i data-lucide="lock" style="width:13px;height:13px"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================ -->
+  <!-- SCRIPTS                                                      -->
+  <!-- ============================================================ -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.4/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.4/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.4/dist/TextPlugin.min.js"></script>
+  <script src="js/vendor/supabase.js"></script>
+
+  <script src="js/config.js"></script>
+  <script src="js/loader.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/hero-3d.js"></script>
+  <script src="js/hero-text.js"></script>
+  <script src="js/about.js"></script>
+  <script src="js/skills.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/experience.js"></script>
+  <script src="js/contact.js"></script>
+  <script src="js/scroll.js"></script>
+  <script src="js/navbar.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

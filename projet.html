@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projet — Laurore Jean Clarens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/cursor.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .project-detail {
+      min-height: 100vh;
+      background: var(--bg-void);
+      padding-top: calc(var(--navbar-h) + 60px);
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      margin-bottom: 40px;
+      transition: var(--transition);
+    }
+    .back-btn:hover { color: var(--violet-light); transform: translateX(-4px); }
+    .project-hero-img {
+      width: 100%;
+      aspect-ratio: 16/7;
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      background: var(--bg-surface);
+      border: 1px solid var(--bg-glass-border);
+      margin-bottom: 48px;
+      position: relative;
+    }
+    .project-hero-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .project-hero-placeholder {
+      width: 100%; height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--grad-card);
+    }
+    .project-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .project-detail-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+    .project-content-grid {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 48px;
+      align-items: start;
+    }
+    .project-description {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.85;
+    }
+    .project-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: calc(var(--navbar-h) + 20px);
+    }
+    .sidebar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--bg-glass-border);
+      border-radius: var(--r-lg);
+      padding: 22px;
+    }
+    .sidebar-title {
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .not-found {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 60vh;
+      gap: 20px;
+      text-align: center;
+    }
+    .not-found h2 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    @media (max-width: 768px) {
+      .project-content-grid {
+        grid-template-columns: 1fr;
+      }
+      .project-sidebar {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Cursor -->
+  <div id="cursor" class="cursor">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar scrolled" id="navbar">
+    <a href="index.html" class="navbar-logo">
+      <span class="logo-bracket">&lt;</span>
+      <span class="logo-name">Clarens</span>
+      <span class="logo-bracket">/&gt;</span>
+    </a>
+    <div class="navbar-links" id="navbar-links">
+      <a href="index.html#about"      class="nav-link">À propos</a>
+      <a href="index.html#skills"     class="nav-link">Compétences</a>
+      <a href="index.html#projects"   class="nav-link">Projets</a>
+      <a href="index.html#experience" class="nav-link">Parcours</a>
+      <a href="index.html#contact"    class="nav-link">Contact</a>
+    </div>
+    <div class="navbar-right">
+      <button class="menu-toggle" id="menu-toggle"><i data-lucide="menu"></i></button>
+    </div>
+  </nav>
+
+  <!-- Content -->
+  <div class="project-detail">
+    <div class="section-container" id="project-content">
+      <div class="not-found" id="not-found" style="display:none">
+        <i data-lucide="frown" style="width:60px;height:60px;opacity:0.3"></i>
+        <h2>Projet introuvable</h2>
+        <a href="index.html#projects" class="btn-outline">
+          <i data-lucide="arrow-left"></i> Retour aux projets
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.4/dist/gsap.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/navbar.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+
+      const params = new URLSearchParams(window.location.search);
+      const slug   = params.get('slug');
+      const container = document.getElementById('project-content');
+      const notFound  = document.getElementById('not-found');
+
+      if (!slug || typeof CLARENS === 'undefined') {
+        if (notFound) notFound.style.display = 'flex';
+        return;
+      }
+
+      const proj = CLARENS.projets.find(p => p.slug === slug);
+      if (!proj) {
+        if (notFound) notFound.style.display = 'flex';
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        return;
+      }
+
+      document.title = `${proj.nom} — Clarens`;
+
+      const techHTML  = (proj.tech || []).map(t => `<span class="tech-tag">${t}</span>`).join('');
+      const linksHTML = [
+        proj.github ? `<a href="${proj.github}" target="_blank" class="btn-outline" data-magnetic>
+          <i data-lucide="github"></i> Code source</a>` : '',
+        proj.demo   ? `<a href="${proj.demo}"   target="_blank" class="btn-primary" data-magnetic>
+          <i data-lucide="external-link"></i> Voir en ligne<div class="btn-shimmer"></div></a>` : '',
+      ].join('');
+
+      const imgHTML = proj.image
+        ? `<img src="${proj.image}" alt="${proj.nom}" onerror="this.parentElement.innerHTML='<div class='project-hero-placeholder'><i data-lucide='image' style='width:80px;height:80px;opacity:0.2'></i></div>'">`
+        : `<div class="project-hero-placeholder">
+             <i data-lucide="cpu" style="width:80px;height:80px;color:${proj.couleur};opacity:0.3"></i>
+           </div>`;
+      
+      // Gallery HTML
+      const hasGallery = proj.media_gallery && proj.media_gallery.length > 0;
+      const galleryHTML = hasGallery ? `
+        <div class="project-gallery" style="margin-top:48px">
+          <h3 style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:24px;color:var(--text-primary)">Galerie</h3>
+          <div class="gallery-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">
+            ${proj.media_gallery.map((url, idx) => `
+              <div class="gallery-item" onclick="openLightbox(${idx})" style="cursor:pointer;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--bg-glass-border);aspect-ratio:16/10;position:relative">
+                <img src="${url}" style="width:100%;height:100%;object-fit:cover;transition:transform 0.3s" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform=''">
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+      
+      // Video HTML
+      const hasVideo = proj.video_url;
+      const videoHTML = hasVideo ? `
+        <div class="project-video" style="margin-top:48px">
+          <h3 style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:24px;color:var(--text-primary)">Vidéo</h3>
+          <div class="video-container" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:var(--r-xl);border:1px solid var(--bg-glass-border);background:var(--bg-surface)">
+            <iframe src="${proj.video_url}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+          </div>
+        </div>
+      ` : '';
+
+      container.innerHTML = `
+        <a href="index.html#projects" class="back-btn">
+          <i data-lucide="arrow-left"></i> Retour aux projets
+        </a>
+        <div class="project-hero-img">${imgHTML}</div>
+        <div class="project-content-grid">
+          <div>
+            <div class="project-meta">
+              <span class="section-tag" style="margin:0">${proj.categorie}</span>
+              <span style="font-family:var(--font-mono);font-size:0.8rem;color:var(--text-muted)">${proj.annee}</span>
+              <span style="font-family:var(--font-mono);font-size:0.8rem;color:#FBBF24">${proj.statut}</span>
+            </div>
+            <h1 class="project-detail-title">${proj.nom}</h1>
+            <div class="project-description">${proj.description}</div>
+            ${linksHTML ? `<div class="hero-ctas" style="margin-top:32px">${linksHTML}</div>` : ''}
+          </div>
+          <div class="project-sidebar">
+            <div class="sidebar-card">
+              <div class="sidebar-title">Technologies</div>
+              <div class="tech-list">${techHTML}</div>
+            </div>
+            <div class="sidebar-card">
+              <div class="sidebar-title">Informations</div>
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <div>
+                  <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:2px">Année</div>
+                  <div style="font-size:0.92rem;color:var(--text-primary)">${proj.annee}</div>
+                </div>
+                <div>
+                  <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:2px">Statut</div>
+                  <div style="font-size:0.92rem;color:#FBBF24">${proj.statut}</div>
+                </div>
+                <div>
+                  <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:2px">Catégorie</div>
+                  <div style="font-size:0.92rem;color:var(--text-primary)">${proj.categorie}</div>
+                </div>
+                ${hasGallery ? `<div>
+                  <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:2px">Images</div>
+                  <div style="font-size:0.92rem;color:var(--text-primary)">${proj.media_gallery.length} photos</div>
+                </div>` : ''}
+              </div>
+            </div>
+            <a href="index.html#contact" class="btn-primary" style="justify-content:center">
+              <i data-lucide="mail"></i>
+              Discutons du projet
+              <div class="btn-shimmer"></div>
+            </a>
+          </div>
+        </div>
+        ${galleryHTML}
+        ${videoHTML}
+      `;
+
+      if (typeof gsap !== 'undefined') {
+        gsap.fromTo(container, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' });
+      }
+    });
+
+    // Lightbox functions (global scope)
+    window.openLightbox = function(startIdx) {
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get('slug');
+      const proj = (typeof CLARENS !== 'undefined') ? CLARENS.projets.find(p => p.slug === slug) : null;
+      
+      if (!proj || !proj.media_gallery || proj.media_gallery.length === 0) return;
+      
+      let currentIndex = startIdx;
+      const lightbox = document.createElement('div');
+      lightbox.id = 'lightbox';
+      lightbox.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);z-index:9999;display:flex;align-items:center;justify-content:center;cursor:zoom-out;flex-direction:column';
+      
+      const closeLightbox = () => lightbox.remove();
+      
+      const updateImage = () => {
+        const imgEl = document.getElementById('lightbox-img');
+        const counterEl = document.getElementById('lightbox-counter');
+        if (imgEl && counterEl) {
+          imgEl.src = proj.media_gallery[currentIndex];
+          counterEl.textContent = `${currentIndex + 1} / ${proj.media_gallery.length}`;
+        }
+      };
+      
+      const nextImage = (e) => {
+        if (e) e.stopPropagation();
+        if (currentIndex < proj.media_gallery.length - 1) {
+          currentIndex++;
+          updateImage();
+        }
+      };
+      
+      const prevImage = (e) => {
+        if (e) e.stopPropagation();
+        if (currentIndex > 0) {
+          currentIndex--;
+          updateImage();
+        }
+      };
+      
+      lightbox.innerHTML = `
+        <div style="position:absolute;top:20px;right:30px;color:white;font-size:32px;cursor:pointer;z-index:10001" onclick="event.stopPropagation();document.getElementById('lightbox')?.remove()">×</div>
+        <div style="position:absolute;top:20px;left:30px;color:white;font-size:16px;font-family:var(--font-mono);z-index:10001" id="lightbox-counter">${startIdx + 1} / ${proj.media_gallery.length}</div>
+        <img src="${proj.media_gallery[startIdx]}" id="lightbox-img" style="max-width:90%;max-height:85vh;object-fit:contain;animation:zoomIn 0.3s ease;cursor:zoom-in" onclick="window.toggleZoom(this)">
+        <button onclick="prevImage(event)" style="position:absolute;left:20px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.1);border:none;border-radius:50%;width:50px;height:50px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:white;font-size:24px;z-index:10001;transition:background 0.3s" onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'"><i data-lucide="chevron-left"></i></button>
+        <button onclick="nextImage(event)" style="position:absolute:right:20px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.1);border:none;border-radius:50%;width:50px;height:50px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:white;font-size:24px;z-index:10001;transition:background 0.3s" onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'"><i data-lucide="chevron-right"></i></button>
+        <div style="position:absolute;bottom:20px;color:rgba(255,255,255,0.7);font-size:0.85rem;font-family:var(--font-body);z-index:10001">Click sou imaj la pou zoomer/dezoomer • Sèvi ak flèch pou navige</div>
+      `;
+      
+      document.body.appendChild(lightbox);
+      
+      if (typeof lucide !== 'undefined') setTimeout(() => lucide.createIcons(), 100);
+      
+      // Keyboard navigation
+      const handleKey = (e) => {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') nextImage(e);
+        if (e.key === 'ArrowLeft') prevImage(e);
+      };
+      document.addEventListener('keydown', handleKey, { once: false });
+    };
+    
+    window.toggleZoom = function(img) {
+      if (img.style.transform === 'scale(2)') {
+        img.style.transition = 'transform 0.3s ease';
+        img.style.transform = 'scale(1)';
+        img.style.cursor = 'zoom-in';
+      } else {
+        img.style.transition = 'transform 0.3s ease';
+        img.style.transform = 'scale(2)';
+        img.style.cursor = 'zoom-out';
+      }
+    };
+  </script>
+</body>
+</html>

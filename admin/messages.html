@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messages — Admin Clarens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="admin.css">
+  <style>
+    .msg-detail {
+      background: var(--bg-surface);
+      border: 1px solid var(--bg-glass-border);
+      border-radius: var(--r-lg);
+      padding: 24px;
+      margin-top: 20px;
+      display: none;
+    }
+    .msg-detail.open { display: block; }
+    .msg-full-text {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin: 16px 0;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body class="admin-body">
+  <div id="login-overlay" class="login-overlay">
+    <div class="login-card">
+      <div class="login-logo"><span style="background:var(--grad-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">&lt;Clarens/&gt;</span></div>
+      <form id="login-form">
+        <div class="form-field"><label>Email</label><input type="email" id="admin-email" required></div>
+        <div class="form-field"><label>Mot de passe</label><input type="password" id="admin-pass" required></div>
+        <div id="login-error" class="error-msg" style="display:none"></div>
+        <button type="submit" class="admin-btn-primary" id="login-btn"><i data-lucide="log-in"></i> Se connecter</button>
+      </form>
+      <a href="../index.html" class="back-link"><i data-lucide="arrow-left"></i> Retour</a>
+    </div>
+  </div>
+
+  <div id="dashboard" class="admin-layout" style="display:none">
+    <aside class="admin-sidebar">
+      <div class="sidebar-logo">&lt;Clarens/&gt;</div>
+      <nav class="sidebar-nav">
+        <a href="index.html"       class="sidebar-link"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+        <a href="projets.html"     class="sidebar-link"><i data-lucide="folder-open"></i> Projets</a>
+        <a href="competences.html" class="sidebar-link"><i data-lucide="cpu"></i> Compétences</a>
+        <a href="messages.html"    class="sidebar-link active"><i data-lucide="mail"></i> Messages</a>
+        <a href="parametres.html"  class="sidebar-link"><i data-lucide="settings"></i> Paramètres</a>
+      </nav>
+      <button id="logout-btn" class="sidebar-logout"><i data-lucide="log-out"></i> Déconnexion</button>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <h1 class="admin-page-title">Messages reçus</h1>
+        <div style="display:flex;gap:10px">
+          <button id="mark-all-read" class="admin-btn-outline">
+            <i data-lucide="check-check"></i> Tout marquer lu
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <div id="messages-wrap">
+          <div class="empty-state"><i data-lucide="loader-2"></i><p>Chargement...</p></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/vendor/supabase.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="js/admin-auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      setTimeout(loadMessages, 800);
+
+      document.getElementById('mark-all-read')?.addEventListener('click', markAllRead);
+    });
+
+    async function loadMessages() {
+      const wrap = document.getElementById('messages-wrap');
+      if (!wrap) return;
+      const sb = getSupabaseClient();
+
+      if (!sb) {
+        wrap.innerHTML = `<div class="empty-state"><i data-lucide="inbox"></i><p>Connectez Supabase pour voir les messages</p></div>`;
+        lucide.createIcons();
+        return;
+      }
+
+      const { data: msgs, error } = await sb.from('messages_contact')
+        .select('*').order('created_at', { ascending: false });
+
+      if (error || !msgs?.length) {
+        wrap.innerHTML = `<div class="empty-state"><i data-lucide="inbox"></i><p>Aucun message reçu</p></div>`;
+        lucide.createIcons();
+        return;
+      }
+
+      wrap.innerHTML = msgs.map(m => `
+        <div class="message-card ${!m.est_lu ? 'unread' : ''}" id="msg-${m.id}"
+             style="cursor:pointer" onclick="toggleMsg('${m.id}')">
+          <div class="message-meta">
+            <span class="message-sender">${escHtml(m.nom)}</span>
+            <span class="message-email">${escHtml(m.email)}</span>
+            ${m.sujet ? `<span style="font-size:0.75rem;background:rgba(124,58,237,0.12);color:#A855F7;padding:2px 8px;border-radius:100px;font-family:var(--font-mono)">${escHtml(m.sujet)}</span>` : ''}
+            ${!m.est_lu ? '<span style="font-size:0.68rem;background:var(--violet);color:#fff;padding:2px 8px;border-radius:100px;font-family:var(--font-mono)">NOUVEAU</span>' : ''}
+            <span class="message-date">${formatDate(m.created_at)}</span>
+          </div>
+          <div class="message-body">${escHtml(m.message?.substring(0, 120))}${(m.message?.length || 0) > 120 ? '…' : ''}</div>
+          <div class="msg-detail" id="detail-${m.id}">
+            <div class="msg-full-text">${escHtml(m.message)}</div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <a href="mailto:${escHtml(m.email)}?subject=Re: ${encodeURIComponent(m.sujet || 'Votre message')}" class="admin-btn-primary">
+                <i data-lucide="reply"></i> Répondre
+              </a>
+              <button class="admin-btn-outline" onclick="markRead('${m.id}', event)">
+                <i data-lucide="check"></i> Marquer lu
+              </button>
+              <button class="admin-btn-danger" onclick="deleteMsg('${m.id}', event)">
+                <i data-lucide="trash-2"></i> Supprimer
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function toggleMsg(id) {
+      const detail = document.getElementById('detail-' + id);
+      if (detail) detail.classList.toggle('open');
+      markRead(id, null);
+    }
+
+    async function markRead(id, e) {
+      if (e) e.stopPropagation();
+      const sb = getSupabaseClient();
+      if (!sb) return;
+      await sb.from('messages_contact').update({ est_lu: true }).eq('id', id);
+      const card = document.getElementById('msg-' + id);
+      if (card) card.classList.remove('unread');
+      const badge = card?.querySelector('[style*="NOUVEAU"]');
+      if (badge) badge.remove();
+    }
+
+    async function markAllRead() {
+      const sb = getSupabaseClient();
+      if (!sb) return;
+      await sb.from('messages_contact').update({ est_lu: true }).eq('est_lu', false);
+      loadMessages();
+    }
+
+    async function deleteMsg(id, e) {
+      e.stopPropagation();
+      if (!confirm('Supprimer ce message ?')) return;
+      const sb = getSupabaseClient();
+      if (!sb) return;
+      await sb.from('messages_contact').delete().eq('id', id);
+      document.getElementById('msg-' + id)?.remove();
+    }
+
+    function escHtml(str) {
+      if (!str) return '';
+      return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function formatDate(d) {
+      if (!d) return '';
+      try { return new Date(d).toLocaleDateString('fr-FR', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' }); }
+      catch(e) { return d; }
+    }
+  </script>
+</body>
+</html>

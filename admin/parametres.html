@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paramètres — Admin Clarens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+  <div id="login-overlay" class="login-overlay">
+    <div class="login-card">
+      <div class="login-logo"><span style="background:var(--grad-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">&lt;Clarens/&gt;</span></div>
+      <form id="login-form">
+        <div class="form-field"><label>Email</label><input type="email" id="admin-email" required></div>
+        <div class="form-field"><label>Mot de passe</label><input type="password" id="admin-pass" required></div>
+        <div id="login-error" class="error-msg" style="display:none"></div>
+        <button type="submit" class="admin-btn-primary" id="login-btn"><i data-lucide="log-in"></i> Se connecter</button>
+      </form>
+      <a href="../index.html" class="back-link"><i data-lucide="arrow-left"></i> Retour</a>
+    </div>
+  </div>
+
+  <div id="dashboard" class="admin-layout" style="display:none">
+    <aside class="admin-sidebar">
+      <div class="sidebar-logo">&lt;Clarens/&gt;</div>
+      <nav class="sidebar-nav">
+        <a href="index.html"       class="sidebar-link"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+        <a href="projets.html"     class="sidebar-link"><i data-lucide="folder-open"></i> Projets</a>
+        <a href="competences.html" class="sidebar-link"><i data-lucide="cpu"></i> Compétences</a>
+        <a href="messages.html"    class="sidebar-link"><i data-lucide="mail"></i> Messages</a>
+        <a href="parametres.html"  class="sidebar-link active"><i data-lucide="settings"></i> Paramètres</a>
+      </nav>
+      <button id="logout-btn" class="sidebar-logout"><i data-lucide="log-out"></i> Déconnexion</button>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <h1 class="admin-page-title">Paramètres</h1>
+      </div>
+
+      <!-- Profile settings -->
+      <div class="admin-section" style="margin-bottom:24px">
+        <h2 style="font-family:var(--font-display);font-size:1rem;margin-bottom:20px">Informations du portfolio</h2>
+        <form id="settings-form" style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div class="form-field">
+              <label>Nom complet</label>
+              <input type="text" id="s-nom" placeholder="Laurore Jean Clarens">
+            </div>
+            <div class="form-field">
+              <label>Titre</label>
+              <input type="text" id="s-titre" placeholder="Vibe Coder & CS Student">
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div class="form-field">
+              <label>Email</label>
+              <input type="email" id="s-email" placeholder="deviati.ht@gmail.com">
+            </div>
+            <div class="form-field">
+              <label>GitHub URL</label>
+              <input type="url" id="s-github" placeholder="https://github.com/clarens-jean">
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div class="form-field">
+              <label>LinkedIn URL</label>
+              <input type="url" id="s-linkedin" placeholder="https://linkedin.com/in/clarens">
+            </div>
+            <div class="form-field">
+              <label>URL du CV</label>
+              <input type="text" id="s-cv" placeholder="./assets/cv-clarens.pdf">
+            </div>
+          </div>
+          <div class="form-field">
+            <label>Université</label>
+            <input type="text" id="s-uni" placeholder="Université Saint-François d'Assise">
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <input type="checkbox" id="s-disponible" style="width:16px;height:16px;accent-color:var(--violet)">
+            <label for="s-disponible" style="font-size:0.9rem;cursor:pointer">Disponible pour projets/collaborations</label>
+          </div>
+          <div id="settings-msg" style="display:none"></div>
+          <div>
+            <button type="submit" class="admin-btn-primary" id="save-settings">
+              <i data-lucide="save"></i> Enregistrer les paramètres
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Supabase config -->
+      <div class="admin-section" style="margin-bottom:24px">
+        <h2 style="font-family:var(--font-display);font-size:1rem;margin-bottom:8px">Configuration Supabase</h2>
+        <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:16px">Modifiez <code style="font-family:var(--font-mono);color:var(--cyan-light)">js/config.js</code> avec vos vraies clés Supabase.</p>
+        <div style="background:var(--bg-surface);border:1px solid var(--bg-glass-border);border-radius:var(--r-md);padding:16px;font-family:var(--font-mono);font-size:0.8rem;color:var(--text-secondary)">
+          <div style="color:var(--text-muted);margin-bottom:8px">// js/config.js</div>
+          <div>const CONFIG = {</div>
+          <div style="padding-left:16px">SUPABASE_URL: <span style="color:#A8FF78">'https://VOTRE_PROJET.supabase.co'</span>,</div>
+          <div style="padding-left:16px">SUPABASE_ANON: <span style="color:#A8FF78">'VOTRE_CLE_ANON'</span>,</div>
+          <div>};</div>
+        </div>
+      </div>
+
+      <!-- SQL instructions -->
+      <div class="admin-section">
+        <h2 style="font-family:var(--font-display);font-size:1rem;margin-bottom:12px">Initialisation Base de Données</h2>
+        <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:16px">Exécutez les fichiers SQL dans cet ordre dans l'éditeur SQL de Supabase:</p>
+        <div id="sql-cards" style="display:flex;flex-direction:column;gap:10px"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/vendor/supabase.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="js/admin-auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      setTimeout(loadSettings, 800);
+      renderSqlCards();
+    });
+
+    function renderSqlCards() {
+      const wrap = document.getElementById('sql-cards');
+      if (!wrap) return;
+      const files = [
+        ['01_extensions.sql', 'Extensions UUID + pgcrypto', '#7C3AED'],
+        ['02_schema.sql',     'Tables: projets, compétences, messages, paramètres', '#06B6D4'],
+        ['03_rls.sql',        'Row Level Security + politiques d\'accès', '#A855F7'],
+        ['04_seed.sql',       'Données initiales (projets + compétences)', '#10B981'],
+        ['05_add_admin.sql',  'Après inscription: donner droits admin', '#FBBF24'],
+      ];
+      wrap.innerHTML = files.map(([file, desc, color]) => `
+        <div style="display:flex;align-items:center;gap:14px;background:var(--bg-surface);border:1px solid var(--bg-glass-border);border-radius:var(--r-md);padding:14px">
+          <div style="width:32px;height:32px;border-radius:var(--r-sm);background:${color}22;border:1px solid ${color}44;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <i data-lucide="database" style="width:14px;height:14px;color:${color}"></i>
+          </div>
+          <div>
+            <div style="font-family:var(--font-mono);font-size:0.82rem;color:var(--text-primary)">${file}</div>
+            <div style="font-size:0.78rem;color:var(--text-muted)">${desc}</div>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    async function loadSettings() {
+      const sb = getSupabaseClient();
+      if (!sb) {
+        prefillDemo();
+        return;
+      }
+      const { data } = await sb.from('parametres').select('*');
+      if (data) {
+        const map = Object.fromEntries(data.map(r => [r.cle, r.valeur]));
+        setValue('s-nom',       map.nom || '');
+        setValue('s-titre',     map.titre || '');
+        setValue('s-email',     map.email || '');
+        setValue('s-github',    map.github || '');
+        setValue('s-linkedin',  map.linkedin || '');
+        setValue('s-cv',        map.cv_url || '');
+        setValue('s-uni',       map.universite || '');
+        const disp = document.getElementById('s-disponible');
+        if (disp) disp.checked = map.disponible === 'true';
+      }
+    }
+
+    function prefillDemo() {
+      if (typeof CLARENS === 'undefined') return;
+      setValue('s-nom',    CLARENS.nom);
+      setValue('s-titre',  CLARENS.titre);
+      setValue('s-email',  CLARENS.email);
+      setValue('s-github', CLARENS.github);
+      setValue('s-uni',    CLARENS.universite);
+    }
+
+    function setValue(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.value = val || '';
+    }
+
+    document.getElementById('settings-form')?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const msg = document.getElementById('settings-msg');
+      const sb  = getSupabaseClient();
+
+      if (!sb) {
+        if (msg) { msg.className = 'success-msg'; msg.textContent = 'Mode demo: paramètres simulés ✓'; msg.style.display = 'block'; }
+        return;
+      }
+
+      const updates = [
+        { cle: 'nom',        valeur: document.getElementById('s-nom')?.value },
+        { cle: 'titre',      valeur: document.getElementById('s-titre')?.value },
+        { cle: 'email',      valeur: document.getElementById('s-email')?.value },
+        { cle: 'github',     valeur: document.getElementById('s-github')?.value },
+        { cle: 'linkedin',   valeur: document.getElementById('s-linkedin')?.value },
+        { cle: 'cv_url',     valeur: document.getElementById('s-cv')?.value },
+        { cle: 'universite', valeur: document.getElementById('s-uni')?.value },
+        { cle: 'disponible', valeur: document.getElementById('s-disponible')?.checked ? 'true' : 'false' },
+      ];
+
+      const promises = updates.map(u =>
+        sb.from('parametres').upsert(u, { onConflict: 'cle' })
+      );
+      await Promise.all(promises);
+
+      if (msg) {
+        msg.className = 'success-msg';
+        msg.textContent = 'Paramètres enregistrés avec succès ✓';
+        msg.style.display = 'block';
+        setTimeout(() => { msg.style.display = 'none'; }, 3000);
+      }
+    });
+  </script>
+</body>
+</html>

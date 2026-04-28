@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projet Form — Admin Clarens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="admin.css">
+  <style>
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+    @media (max-width: 640px) { .form-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="admin-body">
+  <div id="login-overlay" class="login-overlay">
+    <div class="login-card">
+      <div class="login-logo"><span style="background:var(--grad-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">&lt;Clarens/&gt;</span></div>
+      <form id="login-form">
+        <div class="form-field"><label>Email</label><input type="email" id="admin-email" placeholder="deviati.ht@gmail.com" required></div>
+        <div class="form-field"><label>Mot de passe</label><input type="password" id="admin-pass" placeholder="••••••••" required></div>
+        <div id="login-error" class="error-msg" style="display:none"></div>
+        <button type="submit" class="admin-btn-primary" id="login-btn"><i data-lucide="log-in"></i> Se connecter</button>
+      </form>
+      <a href="../index.html" class="back-link"><i data-lucide="arrow-left"></i> Retour au portfolio</a>
+    </div>
+  </div>
+
+  <div id="dashboard" class="admin-layout" style="display:none">
+    <aside class="admin-sidebar">
+      <div class="sidebar-logo">&lt;Clarens/&gt;</div>
+      <nav class="sidebar-nav">
+        <a href="index.html"       class="sidebar-link"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+        <a href="projets.html"     class="sidebar-link active"><i data-lucide="folder-open"></i> Projets</a>
+        <a href="competences.html" class="sidebar-link"><i data-lucide="cpu"></i> Compétences</a>
+        <a href="messages.html"    class="sidebar-link"><i data-lucide="mail"></i> Messages</a>
+        <a href="parametres.html"  class="sidebar-link"><i data-lucide="settings"></i> Paramètres</a>
+      </nav>
+      <button id="logout-btn" class="sidebar-logout"><i data-lucide="log-out"></i> Déconnexion</button>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <a href="projets.html" class="admin-btn-outline"><i data-lucide="arrow-left"></i></a>
+          <h1 class="admin-page-title" id="form-title">Nouveau projet</h1>
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <form id="project-form">
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div class="form-row">
+              <div class="form-field">
+                <label>Nom du projet *</label>
+                <input type="text" id="p-nom" placeholder="AyitiSafe" required>
+              </div>
+              <div class="form-field">
+                <label>Slug (URL) *</label>
+                <input type="text" id="p-slug" placeholder="ayitisafe" required>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label>Description courte</label>
+              <input type="text" id="p-desc-courte" placeholder="App mobile de sécurité communautaire...">
+            </div>
+
+            <div class="form-field">
+              <label>Description complète</label>
+              <textarea id="p-description" rows="4" placeholder="Description détaillée du projet..."></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label>Catégorie</label>
+                <select id="p-categorie">
+                  <option value="web">Web</option>
+                  <option value="mobile">Mobile</option>
+                  <option value="ai">IA</option>
+                  <option value="startup">Startup</option>
+                  <option value="app">App</option>
+                  <option value="design">Design Graphique</option>
+                  <option value="photography">Photographie</option>
+                  <option value="video">Vidéographie</option>
+                  <option value="other">Autre</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>Statut</label>
+                <select id="p-statut">
+                  <option value="En développement">En développement</option>
+                  <option value="En ligne">En ligne</option>
+                  <option value="Terminé">Terminé</option>
+                  <option value="En pause">En pause</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label>Année</label>
+                <input type="number" id="p-annee" value="2025" min="2020" max="2030">
+              </div>
+              <div class="form-field">
+                <label>Couleur accent</label>
+                <input type="text" id="p-couleur" value="#7C3AED" placeholder="#7C3AED">
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label>Technologies (séparées par virgule)</label>
+              <input type="text" id="p-tech" placeholder="React Native, Expo, Supabase">
+            </div>
+
+            <div class="form-field">
+              <label>Image du projet</label>
+              <div id="upload-zone" style="border:2px dashed rgba(124,58,237,0.35);border-radius:var(--r-md);padding:20px;text-align:center;cursor:pointer;transition:border-color 0.2s;background:rgba(124,58,237,0.04)" onclick="document.getElementById('p-image-file').click()" ondragover="event.preventDefault();this.style.borderColor='var(--violet)'" ondragleave="this.style.borderColor='rgba(124,58,237,0.35)'" ondrop="handleDrop(event)">
+                <div id="upload-placeholder">
+                  <i data-lucide="image-plus" style="width:32px;height:32px;color:var(--violet-light);margin-bottom:8px"></i>
+                  <div style="font-size:0.85rem;color:var(--text-secondary)">Cliquer ou glisser une image ici</div>
+                  <div style="font-size:0.72rem;color:var(--text-muted);margin-top:4px">JPG, PNG, WEBP — max 5 MB</div>
+                </div>
+                <img id="img-preview" src="" alt="preview" style="display:none;max-height:160px;max-width:100%;border-radius:var(--r-sm);margin-top:8px">
+                <div id="upload-filename" style="font-size:0.75rem;color:var(--violet-light);margin-top:6px;font-family:var(--font-mono)"></div>
+              </div>
+              <input type="file" id="p-image-file" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none" onchange="previewImage(this)">
+              <!-- Garde l'URL actuelle si pas de nouveau fichier -->
+              <input type="hidden" id="p-image-url-current">
+            </div>
+
+            <div class="form-field">
+              <label>Galerie d'images (optionnel)</label>
+              <div id="gallery-upload-zone" style="border:2px dashed rgba(124,58,237,0.35);border-radius:var(--r-md);padding:20px;text-align:center;cursor:pointer;transition:border-color 0.2s;background:rgba(124,58,237,0.04)" onclick="document.getElementById('p-gallery-files').click()" ondragover="event.preventDefault();this.style.borderColor='var(--violet)'" ondragleave="this.style.borderColor='rgba(124,58,237,0.35)'" ondrop="handleGalleryDrop(event)">
+                <div id="gallery-upload-placeholder">
+                  <i data-lucide="images" style="width:32px;height:32px;color:var(--violet-light);margin-bottom:8px"></i>
+                  <div style="font-size:0.85rem;color:var(--text-secondary)">Ajouter plusieurs images pour la galerie</div>
+                  <div style="font-size:0.72rem;color:var(--text-muted);margin-top:4px">JPG, PNG, WEBP — max 5 MB chacune</div>
+                </div>
+                <div id="gallery-preview-container" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin-top:12px"></div>
+              </div>
+              <input type="file" id="p-gallery-files" accept="image/jpeg,image/png,image/webp,image/gif" multiple style="display:none" onchange="previewGalleryImages(this)">
+              <input type="hidden" id="p-gallery-urls-current">
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label>GitHub URL</label>
+                <input type="url" id="p-github" placeholder="https://github.com/...">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label>Demo URL</label>
+                <input type="url" id="p-demo" placeholder="https://...">
+              </div>
+              <div class="form-field">
+                <label>Vidéo URL (YouTube/Vimeo)</label>
+                <input type="url" id="p-video-url" placeholder="https://youtube.com/embed/...">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label>Ordre d'affichage</label>
+                <input type="number" id="p-ordre" value="0">
+              </div>
+            </div>
+
+            <div style="display:flex;gap:20px;flex-wrap:wrap">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:0.9rem">
+                <input type="checkbox" id="p-featured" style="width:16px;height:16px;accent-color:var(--violet)">
+                Projet featured (mis en avant)
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:0.9rem">
+                <input type="checkbox" id="p-actif" checked style="width:16px;height:16px;accent-color:var(--violet)">
+                Projet actif (visible)
+              </label>
+            </div>
+
+            <div id="form-msg" style="display:none"></div>
+
+            <div class="form-actions">
+              <button type="submit" class="admin-btn-primary" id="save-btn">
+                <i data-lucide="save"></i> Enregistrer
+              </button>
+              <a href="projets.html" class="admin-btn-outline">
+                <i data-lucide="x"></i> Annuler
+              </a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/vendor/supabase.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="js/admin-auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      if (id) {
+        document.getElementById('form-title').textContent = 'Modifier le projet';
+        loadProject(id);
+      }
+
+      // Auto-generate slug from nom
+      document.getElementById('p-nom')?.addEventListener('input', function() {
+        const slugEl = document.getElementById('p-slug');
+        if (slugEl && !slugEl.dataset.manual) {
+          slugEl.value = this.value.toLowerCase()
+            .replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+        }
+      });
+      document.getElementById('p-slug')?.addEventListener('input', function() {
+        this.dataset.manual = '1';
+      });
+    });
+
+    async function loadProject(id) {
+      const sb = getSupabaseClient();
+      if (!sb) return;
+      const { data } = await sb.from('projets').select('*').eq('id', id).single();
+      if (!data) return;
+      document.getElementById('p-nom').value      = data.nom || '';
+      document.getElementById('p-slug').value     = data.slug || '';
+      document.getElementById('p-desc-courte').value = data.description_courte || '';
+      document.getElementById('p-description').value = data.description || '';
+      document.getElementById('p-categorie').value   = data.categorie || 'web';
+      document.getElementById('p-statut').value       = data.statut || 'En développement';
+      document.getElementById('p-annee').value        = data.annee || 2025;
+      document.getElementById('p-couleur').value      = data.couleur || '#7C3AED';
+      document.getElementById('p-tech').value         = (data.tech || []).join(', ');
+      document.getElementById('p-image-url-current').value = data.image_url || '';
+      document.getElementById('p-gallery-urls-current').value = (data.media_gallery || []).join('|');
+      document.getElementById('p-video-url').value    = data.video_url || '';
+      if (data.image_url) {
+        const prev = document.getElementById('img-preview');
+        const ph   = document.getElementById('upload-placeholder');
+        if (prev) { prev.src = data.image_url; prev.style.display = 'block'; }
+        if (ph)   ph.style.display = 'none';
+        const fn = document.getElementById('upload-filename');
+        if (fn) fn.textContent = 'Image actuelle chargée';
+      }
+      
+      // Load existing gallery images
+      if (data.media_gallery && data.media_gallery.length > 0) {
+        const galleryUrls = data.media_gallery;
+        const container = document.getElementById('gallery-preview-container');
+        if (container) {
+          container.innerHTML = galleryUrls.map(url => `
+            <div style="position:relative;">
+              <img src="${url}" style="width:100%;height:80px;object-fit:cover;border-radius:var(--r-sm);border:1px solid var(--bg-glass-border)">
+              <button type="button" onclick="removeGalleryImage('${url}')" style="position:absolute;top:-6px;right:-6px;background:rgba(239,68,68,0.9);border:none;border-radius:50%;width:20px;height:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:white;font-size:14px;">×</button>
+            </div>
+          `).join('');
+        }
+      }
+      document.getElementById('p-github').value       = data.github_url || '';
+      document.getElementById('p-demo').value         = data.demo_url || '';
+      document.getElementById('p-ordre').value        = data.ordre || 0;
+      document.getElementById('p-featured').checked  = !!data.featured;
+      document.getElementById('p-actif').checked     = data.actif !== false;
+    }
+
+    document.getElementById('project-form')?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn    = document.getElementById('save-btn');
+      const msgDiv = document.getElementById('form-msg');
+      const sb = getSupabaseClient();
+
+      if (!sb) {
+        msgDiv.className = 'success-msg';
+        msgDiv.textContent = 'Mode demo: sauvegarde simulée ✓';
+        msgDiv.style.display = 'block';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Enregistrement...';
+
+      // Upload image if a new file was selected
+      const fileInput = document.getElementById('p-image-file');
+      if (fileInput?.files?.length && sb) {
+        btn.textContent = 'Upload image...';
+        const file = fileInput.files[0];
+        const ext  = file.name.split('.').pop();
+        const path = `projets/${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`;
+        const { data: upData, error: upErr } = await sb.storage
+          .from('projets').upload(path, file, { upsert: true });
+        if (upErr) {
+          msgDiv.className = 'error-msg';
+          msgDiv.textContent = 'Erreur upload image: ' + upErr.message;
+          msgDiv.style.display = 'block';
+          btn.disabled = false; btn.innerHTML = '<i data-lucide="save"></i> Enregistrer';
+          lucide.createIcons(); return;
+        }
+        const { data: urlData } = sb.storage.from('projets').getPublicUrl(path);
+        window._uploadedImageUrl = urlData?.publicUrl || null;
+        btn.textContent = 'Sauvegarde...';
+      }
+
+      const techStr = document.getElementById('p-tech')?.value || '';
+      const techArr = techStr.split(',').map(t => t.trim()).filter(Boolean);
+
+      // Collect gallery URLs from preview container
+      const galleryContainer = document.getElementById('gallery-preview-container');
+      const galleryUrls = [];
+      if (galleryContainer) {
+        const imgs = galleryContainer.querySelectorAll('img');
+        imgs.forEach(img => galleryUrls.push(img.src));
+      }
+
+      const payload = {
+        nom:               document.getElementById('p-nom')?.value,
+        slug:              document.getElementById('p-slug')?.value,
+        description_courte:document.getElementById('p-desc-courte')?.value,
+        description:       document.getElementById('p-description')?.value,
+        categorie:         document.getElementById('p-categorie')?.value,
+        statut:            document.getElementById('p-statut')?.value,
+        annee:             parseInt(document.getElementById('p-annee')?.value),
+        couleur:           document.getElementById('p-couleur')?.value,
+        tech:              techArr,
+        image_url:         window._uploadedImageUrl || document.getElementById('p-image-url-current')?.value || null,
+        media_gallery:     galleryUrls,
+        video_url:         document.getElementById('p-video-url')?.value || null,
+        github_url:        document.getElementById('p-github')?.value || null,
+        demo_url:          document.getElementById('p-demo')?.value || null,
+        ordre:             parseInt(document.getElementById('p-ordre')?.value) || 0,
+        featured:          document.getElementById('p-featured')?.checked,
+        actif:             document.getElementById('p-actif')?.checked,
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      let error;
+
+      if (id) {
+        ({ error } = await sb.from('projets').update(payload).eq('id', id));
+      } else {
+        ({ error } = await sb.from('projets').insert(payload));
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = '<i data-lucide="save"></i> Enregistrer';
+      lucide.createIcons();
+      if (error) {
+        msgDiv.className = 'error-msg';
+        msgDiv.textContent = 'Erreur: ' + error.message;
+      } else {
+        msgDiv.className = 'success-msg';
+        msgDiv.textContent = 'Projet enregistré avec succès ✓';
+        setTimeout(() => window.location.href = 'projets.html', 1200);
+      }
+      msgDiv.style.display = 'block';
+    });
+    function previewImage(input) {
+      if (!input.files?.length) return;
+      const file = input.files[0];
+      if (file.size > 5 * 1024 * 1024) {
+        alert('Image trop grande — max 5 MB'); input.value = ''; return;
+      }
+      const reader = new FileReader();
+      reader.onload = e => {
+        const prev = document.getElementById('img-preview');
+        const ph   = document.getElementById('upload-placeholder');
+        const fn   = document.getElementById('upload-filename');
+        if (prev) { prev.src = e.target.result; prev.style.display = 'block'; }
+        if (ph)   ph.style.display = 'none';
+        if (fn)   fn.textContent = file.name;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleDrop(e) {
+      e.preventDefault();
+      document.getElementById('upload-zone').style.borderColor = 'rgba(124,58,237,0.35)';
+      const file = e.dataTransfer?.files?.[0];
+      if (!file || !file.type.startsWith('image/')) return;
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      const input = document.getElementById('p-image-file');
+      if (input) { input.files = dt.files; previewImage(input); }
+    }
+
+    function previewGalleryImages(input) {
+      if (!input.files?.length) return;
+      const container = document.getElementById('gallery-preview-container');
+      const files = Array.from(input.files);
+      
+      files.forEach((file, idx) => {
+        if (file.size > 5 * 1024 * 1024) {
+          alert(`Image "${file.name}" trop grande — max 5 MB`);
+          return;
+        }
+        
+        const reader = new FileReader();
+        reader.onload = e => {
+          const div = document.createElement('div');
+          div.style.cssText = 'position:relative;';
+          div.innerHTML = `
+            <img src="${e.target.result}" style="width:100%;height:80px;object-fit:cover;border-radius:var(--r-sm);border:1px solid var(--bg-glass-border)">
+            <button type="button" onclick="removeGalleryImage('${e.target.result}')" style="position:absolute;top:-6px;right:-6px;background:rgba(239,68,68,0.9);border:none;border-radius:50%;width:20px;height:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:white;font-size:14px;">×</button>
+          `;
+          container.appendChild(div);
+        };
+        reader.readAsDataURL(file);
+      });
+      
+      input.value = '';
+    }
+
+    function removeGalleryImage(url) {
+      const container = document.getElementById('gallery-preview-container');
+      const imgs = container.querySelectorAll('img');
+      imgs.forEach(img => {
+        if (img.src === url) {
+          img.parentElement.remove();
+        }
+      });
+    }
+
+    function handleGalleryDrop(e) {
+      e.preventDefault();
+      document.getElementById('gallery-upload-zone').style.borderColor = 'rgba(124,58,237,0.35)';
+      const files = Array.from(e.dataTransfer?.files || []).filter(f => f.type.startsWith('image/'));
+      if (!files.length) return;
+      
+      const dt = new DataTransfer();
+      files.forEach(f => dt.items.add(f));
+      const input = document.getElementById('p-gallery-files');
+      if (input) {
+        input.files = dt.files;
+        previewGalleryImages(input);
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Détails du Projet — Clarens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/cursor.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .project-detail-page {
+      min-height: 100vh;
+      background: var(--bg-void);
+      padding-top: calc(var(--navbar-h) + 40px);
+      padding-bottom: 60px;
+    }
+
+    .back-to-projects {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 32px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .back-to-projects:hover {
+      color: var(--violet-light);
+      transform: translateX(-4px);
+    }
+
+    .project-header {
+      margin-bottom: 48px;
+    }
+
+    .project-title-large {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .project-meta-info {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .main-image-container {
+      width: 100%;
+      aspect-ratio: 16/9;
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      background: var(--bg-surface);
+      border: 1px solid var(--bg-glass-border);
+      margin-bottom: 48px;
+      position: relative;
+    }
+
+    .main-image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      cursor: zoom-in;
+      transition: transform 0.3s ease;
+    }
+
+    .main-image-container img.zoomed {
+      transform: scale(2);
+      cursor: zoom-out;
+    }
+
+    .gallery-section {
+      margin-top: 48px;
+    }
+
+    .gallery-section h2 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: var(--text-primary);
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      aspect-ratio: 16/10;
+      background: var(--bg-surface);
+      border: 1px solid var(--bg-glass-border);
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.95);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      cursor: zoom-out;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 85vh;
+      object-fit: contain;
+      animation: zoomIn 0.3s ease;
+      cursor: zoom-in;
+    }
+
+    .lightbox img.zoomed {
+      transform: scale(2);
+      cursor: zoom-out;
+    }
+
+    .lightbox-counter {
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      color: white;
+      font-size: 16px;
+      font-family: var(--font-mono);
+      z-index: 10001;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: white;
+      font-size: 32px;
+      cursor: pointer;
+      z-index: 10001;
+      background: none;
+      border: none;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.1);
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+      z-index: 10001;
+      transition: background 0.3s;
+    }
+
+    .lightbox-nav:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    .lightbox-prev {
+      left: 20px;
+    }
+
+    .lightbox-next {
+      right: 20px;
+    }
+
+    .lightbox-hint {
+      position: absolute;
+      bottom: 20px;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.85rem;
+      font-family: var(--font-body);
+      z-index: 10001;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .not-found {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 60vh;
+      gap: 20px;
+      text-align: center;
+    }
+
+    .not-found h2 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .lightbox-nav {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Cursor -->
+  <div id="cursor" class="cursor">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar scrolled" id="navbar">
+    <a href="index.html" class="navbar-logo">
+      <span class="logo-bracket">&lt;</span>
+      <span class="logo-name">Clarens</span>
+      <span class="logo-bracket">/&gt;</span>
+    </a>
+    <div class="navbar-links" id="navbar-links">
+      <a href="index.html#about"      class="nav-link">À propos</a>
+      <a href="index.html#skills"     class="nav-link">Compétences</a>
+      <a href="index.html#projects"   class="nav-link">Projets</a>
+      <a href="index.html#experience" class="nav-link">Parcours</a>
+      <a href="index.html#contact"    class="nav-link">Contact</a>
+    </div>
+    <div class="navbar-right">
+      <button class="menu-toggle" id="menu-toggle"><i data-lucide="menu"></i></button>
+    </div>
+  </nav>
+
+  <!-- Content -->
+  <div class="project-detail-page">
+    <div class="section-container" id="project-content">
+      <div class="not-found" id="not-found" style="display:none">
+        <i data-lucide="frown" style="width:60px;height:60px;opacity:0.3"></i>
+        <h2>Projet introuvable</h2>
+        <a href="index.html#projects" class="btn-outline">
+          <i data-lucide="arrow-left"></i> Retour aux projets
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/navbar.js"></script>
+  <script>
+    let currentProject = null;
+    let lightboxOpen = false;
+    let currentIndex = 0;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get('slug');
+      const container = document.getElementById('project-content');
+      const notFound = document.getElementById('not-found');
+
+      if (!slug) {
+        if (notFound) notFound.style.display = 'flex';
+        return;
+      }
+
+      // Try to load from Supabase first
+      const sb = (typeof supabase !== 'undefined' && typeof CONFIG !== 'undefined') 
+        ? supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON)
+        : null;
+
+      if (sb) {
+        try {
+          const { data, error } = await sb
+            .from('projets')
+            .select('*')
+            .eq('slug', slug)
+            .single();
+          
+          if (!error && data) {
+            currentProject = data;
+          }
+        } catch (err) {
+          console.log('Supabase error, trying fallback:', err);
+        }
+      }
+
+      // Fallback to CLARENS config
+      if (!currentProject && typeof CLARENS !== 'undefined') {
+        currentProject = CLARENS.projets.find(p => p.slug === slug);
+      }
+
+      if (!currentProject) {
+        console.log('Project not found. Slug:', slug);
+        console.log('Available projects:', typeof CLARENS !== 'undefined' ? CLARENS.projets.map(p => p.slug) : 'No CLARENS data');
+        if (notFound) notFound.style.display = 'flex';
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        return;
+      }
+
+      document.title = `${currentProject.nom} — Clarens`;
+      renderProject();
+    });
+
+    function renderProject() {
+      const container = document.getElementById('project-content');
+      const proj = currentProject;
+
+      // Helper to fix image URLs
+      const fixImageUrl = (url) => {
+        if (!url) return null;
+        // If it's already a full URL (http, https, data:), return as is
+        if (url.startsWith('http') || url.startsWith('data:') || url.startsWith('//')) {
+          return url;
+        }
+        // If it starts with ./, remove the ./
+        if (url.startsWith('./')) {
+          return window.location.origin + '/' + url.substring(2);
+        }
+        // Otherwise, just return as is
+        return url;
+      };
+
+      const techHTML = (proj.tech || []).map(t => `<span class="tech-tag">${t}</span>`).join('');
+      const linksHTML = [
+        proj.github ? `<a href="${proj.github}" target="_blank" class="btn-outline" data-magnetic>
+          <i data-lucide="github"></i> Code source</a>` : '',
+        proj.demo ? `<a href="${proj.demo}" target="_blank" class="btn-primary" data-magnetic>
+          <i data-lucide="external-link"></i> Voir en ligne<div class="btn-shimmer"></div></a>` : '',
+      ].join('');
+
+      const mainImgSrc = fixImageUrl(proj.image);
+      const mainImgHTML = mainImgSrc
+        ? `<img src="${mainImgSrc}" alt="${proj.nom}" onclick="toggleMainImageZoom(this)" id="main-image" onerror="console.error('Failed to load image:', this.src); this.parentElement.innerHTML='<div style=\"width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--bg-surface);color:var(--text-secondary)\"><i data-lucide=\"image\" style=\"width:80px;height:80px;opacity:0.2\"></i><div style=\"margin-top:16px;font-size:0.9rem\">Imaj pa chaje</div></div>'">`
+        : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--bg-surface)">
+             <i data-lucide="image" style="width:80px;height:80px;opacity:0.2"></i>
+           </div>`;
+
+      const galleryHTML = proj.media_gallery && proj.media_gallery.length > 0 ? `
+        <div class="gallery-section">
+          <h2><i data-lucide="images" style="width:24px;height:24px"></i> Galerie (${proj.media_gallery.length})</h2>
+          <div class="gallery-grid">
+            ${proj.media_gallery.map((url, idx) => `
+              <div class="gallery-item" onclick="openLightbox(${idx})">
+                <img src="${fixImageUrl(url)}" alt="Photo ${idx + 1}" loading="lazy" onerror="this.parentElement.style.display='none'">
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      let videoEmbedUrl = proj.video_url || '';
+      // Auto-convert YouTube watch URLs to embed
+      if (videoEmbedUrl.includes('youtube.com/watch')) {
+        const videoId = videoEmbedUrl.split('v=')[1]?.split('&')[0];
+        if (videoId) videoEmbedUrl = `https://www.youtube.com/embed/${videoId}`;
+      }
+      if (videoEmbedUrl.includes('youtu.be/')) {
+        const videoId = videoEmbedUrl.split('youtu.be/')[1]?.split('?')[0];
+        if (videoId) videoEmbedUrl = `https://www.youtube.com/embed/${videoId}`;
+      }
+
+      const videoHTML = videoEmbedUrl ? `
+        <div class="gallery-section">
+          <h2><i data-lucide="video" style="width:24px;height:24px"></i> Vidéo</h2>
+          <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:var(--r-xl);border:1px solid var(--bg-glass-border);background:var(--bg-surface)">
+            <iframe src="${videoEmbedUrl}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+          </div>
+        </div>
+      ` : '';
+
+      container.innerHTML = `
+        <div class="back-to-projects" onclick="window.location.href='index.html#projects'">
+          <i data-lucide="arrow-left"></i> Retour aux projets
+        </div>
+
+        <div class="project-header">
+          <div class="project-meta-info">
+            <span class="section-tag" style="margin:0">${proj.categorie}</span>
+            <span style="font-family:var(--font-mono);font-size:0.8rem;color:var(--text-muted)">${proj.annee}</span>
+            <span style="font-family:var(--font-mono);font-size:0.8rem;color:#FBBF24">${proj.statut}</span>
+          </div>
+          <h1 class="project-title-large">${proj.nom}</h1>
+        </div>
+
+        <div class="main-image-container">
+          ${mainImgHTML}
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 320px;gap:48px;align-items:start;margin-bottom:48px">
+          <div>
+            <h2 style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:16px">Description</h2>
+            <div style="font-size:1rem;color:var(--text-secondary);line-height:1.85">${proj.description || proj.description_courte || ''}</div>
+            ${linksHTML ? `<div style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap">${linksHTML}</div>` : ''}
+          </div>
+          <div style="display:flex;flex-direction:column;gap:20px;position:sticky;top:calc(var(--navbar-h) + 20px)">
+            <div style="background:var(--bg-card);border:1px solid var(--bg-glass-border);border-radius:var(--r-lg);padding:22px">
+              <div style="font-size:0.78rem;font-family:var(--font-mono);color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:14px">Technologies</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px">${techHTML}</div>
+            </div>
+            <div style="background:var(--bg-card);border:1px solid var(--bg-glass-border);border-radius:var(--r-lg);padding:22px">
+              <div style="font-size:0.78rem;font-family:var(--font-mono);color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:14px">Informations</div>
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <div>
+                  <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:2px">Année</div>
+                  <div style="font-size:0.92rem;color:var(--text-primary)">${proj.annee}</div>
+                </div>
+                <div>
+                  <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:2px">Statut</div>
+                  <div style="font-size:0.92rem;color:#FBBF24">${proj.statut}</div>
+                </div>
+                <div>
+                  <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:2px">Catégorie</div>
+                  <div style="font-size:0.92rem;color:var(--text-primary)">${proj.categorie}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        ${galleryHTML}
+        ${videoHTML}
+      `;
+
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    // Main image zoom
+    window.toggleMainImageZoom = function(img) {
+      img.classList.toggle('zoomed');
+    };
+
+    // Lightbox for gallery
+    window.openLightbox = function(startIdx) {
+      if (!currentProject || !currentProject.media_gallery) return;
+      
+      lightboxOpen = true;
+      currentIndex = startIdx;
+      
+      // Helper to fix image URLs
+      const fixImageUrl = (url) => {
+        if (!url) return null;
+        if (url.startsWith('http') || url.startsWith('data:') || url.startsWith('//')) {
+          return url;
+        }
+        if (url.startsWith('./')) {
+          return window.location.origin + '/' + url.substring(2);
+        }
+        return url;
+      };
+      
+      const lightbox = document.createElement('div');
+      lightbox.className = 'lightbox';
+      lightbox.id = 'lightbox';
+      
+      const closeLightbox = () => {
+        lightbox.remove();
+        lightboxOpen = false;
+        document.removeEventListener('keydown', handleKey);
+      };
+
+      const updateImage = () => {
+        const imgEl = document.getElementById('lightbox-img');
+        const counterEl = document.getElementById('lightbox-counter');
+        if (imgEl && counterEl) {
+          const fixedUrl = fixImageUrl(currentProject.media_gallery[currentIndex]);
+          imgEl.src = fixedUrl;
+          counterEl.textContent = `${currentIndex + 1} / ${currentProject.media_gallery.length}`;
+          imgEl.classList.remove('zoomed');
+          console.log('Loading image:', fixedUrl);
+        }
+      };
+
+      const nextImage = (e) => {
+        if (e) e.stopPropagation();
+        if (currentIndex < currentProject.media_gallery.length - 1) {
+          currentIndex++;
+          updateImage();
+        }
+      };
+
+      const prevImage = (e) => {
+        if (e) e.stopPropagation();
+        if (currentIndex > 0) {
+          currentIndex--;
+          updateImage();
+        }
+      };
+
+      const toggleZoom = (img) => {
+        img.classList.toggle('zoomed');
+      };
+
+      const firstImageSrc = fixImageUrl(currentProject.media_gallery[startIdx]);
+      console.log('Opening lightbox with image:', firstImageSrc);
+
+      lightbox.innerHTML = `
+        <button class="lightbox-close" onclick="event.stopPropagation();document.getElementById('lightbox')?.remove()">×</button>
+        <div class="lightbox-counter" id="lightbox-counter">${startIdx + 1} / ${currentProject.media_gallery.length}</div>
+        <img src="${firstImageSrc}" id="lightbox-img" onclick="toggleLightboxZoom(this)" ondblclick="toggleLightboxZoom(this)" onerror="console.error('Failed to load lightbox image:', this.src); this.parentElement.innerHTML='<div style=\"color:white;text-align:center\"><p>Imaj la pa ka chaje</p><p style=\"font-size:0.8rem;margin-top:8px\">' + this.src + '</p></div>'">
+        <button class="lightbox-nav lightbox-prev" onclick="prevImage(event)"><i data-lucide="chevron-left"></i></button>
+        <button class="lightbox-nav lightbox-next" onclick="nextImage(event)"><i data-lucide="chevron-right"></i></button>
+        <div class="lightbox-hint">Click pou zoomer • Double-click pou dezoomer • Flèch pou navige • Escape pou fèmen</div>
+      `;
+
+      lightbox.onclick = (e) => {
+        if (e.target === lightbox) closeLightbox();
+      };
+
+      const handleKey = (e) => {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') nextImage(e);
+        if (e.key === 'ArrowLeft') prevImage(e);
+      };
+
+      document.body.appendChild(lightbox);
+      document.addEventListener('keydown', handleKey);
+      
+      if (typeof lucide !== 'undefined') setTimeout(() => lucide.createIcons(), 100);
+    };
+
+    window.toggleLightboxZoom = function(img) {
+      img.classList.toggle('zoomed');
+    };
+  </script>
+</body>
+</html>

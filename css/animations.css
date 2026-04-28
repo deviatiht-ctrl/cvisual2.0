@@ -1,0 +1,168 @@
+/* ===== REVEAL ANIMATIONS ===== */
+
+.reveal-text,
+.reveal-up,
+.reveal-right {
+  opacity: 0;
+}
+
+/* ===== FLOATING ANIMATION ===== */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-8px) rotate(2deg); }
+}
+
+.floating { animation: float 4s ease-in-out infinite; }
+.floating-slow { animation: float-slow 6s ease-in-out infinite; }
+
+/* ===== GRADIENT TEXT ANIMATION ===== */
+@keyframes gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.text-gradient-animated {
+  background: linear-gradient(135deg, #7C3AED, #06B6D4, #A855F7, #22D3EE);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 6s ease infinite;
+}
+
+/* ===== GLOW PULSE ===== */
+@keyframes glow-anim {
+  0%, 100% { box-shadow: 0 0 20px rgba(124,58,237,0.3); }
+  50%       { box-shadow: 0 0 40px rgba(124,58,237,0.6), 0 0 80px rgba(124,58,237,0.2); }
+}
+
+.glow-pulse { animation: glow-anim 3s ease-in-out infinite; }
+
+/* ===== SHIMMER ===== */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.05) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ===== SPIN ===== */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.spin-slow { animation: spin-slow 20s linear infinite; }
+
+/* ===== FADE IN ===== */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fade-in 0.6s ease forwards;
+}
+
+/* ===== SCALE IN ===== */
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.scale-in {
+  animation: scale-in 0.4s ease forwards;
+}
+
+/* ===== SLIDE IN ===== */
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.slide-in-right {
+  animation: slide-in-right 0.5s ease forwards;
+}
+
+/* ===== RIPPLE ===== */
+@keyframes ripple {
+  0%   { transform: scale(0); opacity: 0.6; }
+  100% { transform: scale(4); opacity: 0; }
+}
+
+/* ===== STAGGER HELPERS ===== */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+
+/* ===== PAGE TRANSITION ===== */
+.page-enter {
+  animation: fade-in 0.4s ease forwards;
+}
+
+/* ===== HOVER LIFT ===== */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+}
+
+/* ===== NOTIFICATION ===== */
+@keyframes notif-in {
+  from { opacity: 0; transform: translateX(100px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes notif-out {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(100px); }
+}
+
+.notif {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--bg-glass-border);
+  border-radius: var(--r-lg);
+  padding: 16px 20px;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  z-index: 10000;
+  box-shadow: var(--glow-card);
+  max-width: 320px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: notif-in 0.4s ease forwards;
+}
+
+.notif.hide {
+  animation: notif-out 0.3s ease forwards;
+}
+
+.notif-success {
+  border-color: rgba(74,222,128,0.3);
+}
+
+.notif-error {
+  border-color: rgba(248,113,113,0.3);
+}
+
+.notif svg {
+  flex-shrink: 0;
+}
